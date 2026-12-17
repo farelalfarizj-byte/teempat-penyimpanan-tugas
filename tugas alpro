@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Tugas Kuliah - 10 Pertemuan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --pending-bg: #fef3c7;
+      --pending-text: #92400e;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+      color: white;
+      padding: 48px 20px 80px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .badge-course {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .hero-title h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-title p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Progress Card */
+    .progress-box {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      min-width: 260px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.2);
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background: #38bdf8;
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    /* Controls (Search & Filter) */
+    .controls-wrapper {
+      margin-top: -36px;
+      padding: 0 20px;
+    }
+
+    .controls {
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Grid Tugas */
+    main {
+      padding: 32px 20px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .meeting-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: #eef2ff;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .status-selesai {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-belum {
+      background: var(--pending-bg);
+      color: var(--pending-text);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-open {
+      text-decoration: none;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-open:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero-title h1 { font-size: 1.6rem; }
+      .progress-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container hero-content">
+      <div class="hero-title">
+        <span class="badge-course">Mata Kuliah: Pemrograman Web</span>
+        <h1>Kumpulan Tugas Pertemuan</h1>
+        <p>Nama: <strong>Nama Kamu</strong> • NIM: <strong>123456789</strong> • Kelas: <strong>TI-A</strong></p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Progres Tugas</span>
+          <span id="progress-text">0 / 10 Selesai</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Filter -->
+  <div class="controls-wrapper">
+    <div class="container controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari judul atau topik pertemuan..." />
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="selesai">Selesai</button>
+        <button class="filter-btn" data-filter="belum">Belum</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daftar 10 Pertemuan -->
+  <main>
+    <div class="container">
+      <div class="grid" id="taskGrid"></div>
+    </div>
+  </main>
+
+  <script>
+    // EDIT DATA 10 PERTEMUAN DI SINI
+    const daftarTugas = [
+      {
+        pertemuan: 1,
+        judul: "Pengenalan HTML & Struktur Dasar",
+        deskripsi: "Membuat halaman profil sederhana menggunakan tag semantik HTML5.",
+        tanggal: "10 Okt 2026",
+        status: "selesai",
+        link: "pertemuan-1/index.html"
+      },
+      {
+        pertemuan: 2,
+        judul: "Styling dengan CSS & Flexbox",
+        deskripsi: "Mengatur tata letak kartu dan navigasi responsif menggunakan Flexbox.",
+        tanggal: "17 Okt 2026",
+        status: "selesai",
+        link: "pertemuan-2/index.html"
+      },
+      {
+        pertemuan: 3,
+        judul: "CSS Grid & Responsive Design",
+        deskripsi: "Membangun galeri foto yang otomatis menyesuaikan ukuran layar HP dan desktop.",
+        tanggal: "24 Okt 2026",
+        status: "selesai",
+        link: "pertemuan-3/index.html"
+      },
+      {
+        pertemuan: 4,
+        judul: "Dasar JavaScript & DOM",
+        deskripsi: "Membuat fitur kalkulator sederhana dan manipulasi elemen halaman.",
+        tanggal: "31 Okt 2026",
+        status: "belum",
+        link: "#"
+      },
+      {
+        pertemuan: 5,
+        judul: "Event Handling & Form Validasi",
+        deskripsi: "Membuat form pendaftaran dengan validasi input secara real-time.",
+        tanggal: "7 Nov 2026",
+        status: "belum",
+        link: "#"
+      },
+      {
+        pertemuan: 6,
+        judul: "Local Storage & To-Do List",
+        deskripsi: "Menyimpan data catatan pengguna di browser tanpa database.",
+        tanggal: "14 Nov 2026",
+        status: "belum",
+        link: "#"
+      },
+      {
+        pertemuan: 7,
+        judul: "Fetch API & Data JSON",
+        deskripsi: "Menampilkan data dari API publik ke dalam antarmuka web.",
+        tanggal: "21 Nov 2026",
+        status: "belum",
+        link: "#"
+      },
+      {
+        pertemuan: 8,
+        judul: "Evaluasi Tengah Semester (UTS)",
+        deskripsi: "Pembuatan landing page interaktif menggabungkan HTML, CSS, dan JS.",
+        tanggal: "28 Nov 2026",
+        status: "belum",
+        link: "#"
+      },
+      {
+        pertemuan: 9,
+        judul: "Animasi CSS & Micro-interactions",
+        deskripsi: "Menambahkan transisi halus dan efek hover pada komponen UI.",
+        tanggal: "5 Des 2026",
+        status: "belum",
+        link: "#"
+      },
+      {
+        pertemuan: 10,
+        judul: "Deploy Proyek Akhir ke GitHub Pages",
+        deskripsi: "Finalisasi seluruh tugas dan publikasi web secara online.",
+        tanggal: "12 Des 2026",
+        status: "belum",
+        link: "#"
+      }
+    ];
+
+    const grid = document.getElementById("taskGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    let currentFilter = "all";
+
+    function updateProgress() {
+      const selesai = daftarTugas.filter(t => t.status === "selesai").length;
+      const total = daftarTugas.length;
+      const persen = (selesai / total) * 100;
+      document.getElementById("progress-text").textContent = `${selesai} / ${total} Selesai`;
+      document.getElementById("progress-fill").style.width = `${persen}%`;
+    }
+
+    function renderTasks() {
+      const keyword = searchInput.value.toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = daftarTugas.filter(tugas => {
+        const matchFilter = currentFilter === "all" || tugas.status === currentFilter;
+        const matchSearch =
+          tugas.judul.toLowerCase().includes(keyword) ||
+          tugas.deskripsi.toLowerCase().includes(keyword) ||
+          `pertemuan ${tugas.pertemuan}`.includes(keyword);
+        return matchFilter && matchSearch;
+      });
+
+      filtered.forEach(tugas => {
+        const isDone = tugas.status === "selesai";
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="meeting-num">Pertemuan ${tugas.pertemuan}</span>
+              <span class="status-badge ${isDone ? 'status-selesai' : 'status-belum'}">
+                ${isDone ? 'Selesai' : 'Belum'}
+              </span>
+            </div>
+            <h2>${tugas.judul}</h2>
+            <p>${tugas.deskripsi}</p>
+          </div>
+          <div class="card-footer">
+            <span class="date">${tugas.tanggal}</span>
+            <a href="${tugas.link}" class="btn-open ${!isDone ? 'btn-disabled' : ''}">
+              ${isDone ? 'Buka Tugas' : 'Segera'}
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTasks);
+
+    updateProgress();
+    renderTasks();
+  </script>
+</body>
+</html>
