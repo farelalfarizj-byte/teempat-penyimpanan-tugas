@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Tugas Kuliah - 10 Pertemuan</title>
+  <title>Portal Tugas Kuliah - Algoritma dan Pemrograman</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -234,14 +234,8 @@
 
     .card h2 {
       font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
       margin-bottom: 20px;
+      color: var(--text-main);
     }
 
     .card-footer {
@@ -290,15 +284,15 @@
   <header>
     <div class="container hero-content">
       <div class="hero-title">
-        <span class="badge-course">Mata Kuliah: Pemrograman Web</span>
+        <span class="badge-course">Mata Kuliah: Algoritma dan pemrograman</span>
         <h1>Kumpulan Tugas Pertemuan</h1>
-        <p>Nama: <strong>Nama Kamu</strong> • NIM: <strong>123456789</strong> • Kelas: <strong>TI-A</strong></p>
+        <p>Nama: <strong>Muhammad Farrel Alfarisi</strong> • NIM: <strong>2613387</strong> • Kelas: <strong>Fisika B</strong></p>
       </div>
 
       <div class="progress-box">
         <div class="progress-header">
           <span>Progres Tugas</span>
-          <span id="progress-text">0 / 10 Selesai</span>
+          <span id="progress-text">0 / 0 Selesai</span>
         </div>
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="progress-fill"></div>
@@ -319,7 +313,7 @@
     </div>
   </div>
 
-  <!-- Daftar 10 Pertemuan -->
+  <!-- Daftar Pertemuan -->
   <main>
     <div class="container">
       <div class="grid" id="taskGrid"></div>
@@ -327,87 +321,77 @@
   </main>
 
   <script>
-    // EDIT DATA 10 PERTEMUAN DI SINI
+    // EDIT DATA PERTEMUAN DI SINI
     const daftarTugas = [
       {
-        pertemuan: 1,
-        judul: "Pengenalan HTML & Struktur Dasar",
-        deskripsi: "Membuat halaman profil sederhana menggunakan tag semantik HTML5.",
-        tanggal: "10 Okt 2026",
-        status: "selesai",
-        link: "pertemuan-1/index.html"
-      },
-      {
-        pertemuan: 2,
-        judul: "Styling dengan CSS & Flexbox",
-        deskripsi: "Mengatur tata letak kartu dan navigasi responsif menggunakan Flexbox.",
-        tanggal: "17 Okt 2026",
-        status: "selesai",
-        link: "pertemuan-2/index.html"
-      },
-      {
         pertemuan: 3,
-        judul: "CSS Grid & Responsive Design",
-        deskripsi: "Membangun galeri foto yang otomatis menyesuaikan ukuran layar HP dan desktop.",
-        tanggal: "24 Okt 2026",
-        status: "selesai",
-        link: "pertemuan-3/index.html"
+        judul: "Flowchart",
+        tanggal: "Kemarin",
+        status: "belum",
+        link: "#"
       },
       {
         pertemuan: 4,
-        judul: "Dasar JavaScript & DOM",
-        deskripsi: "Membuat fitur kalkulator sederhana dan manipulasi elemen halaman.",
-        tanggal: "31 Okt 2026",
-        status: "belum",
-        link: "#"
+        judul: "Tipe data",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 4 (tipe data).pdf"
       },
       {
         pertemuan: 5,
-        judul: "Event Handling & Form Validasi",
-        deskripsi: "Membuat form pendaftaran dengan validasi input secara real-time.",
-        tanggal: "7 Nov 2026",
-        status: "belum",
-        link: "#"
+        judul: "Sequence",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 5 (sequence) .pdf"
       },
       {
         pertemuan: 6,
-        judul: "Local Storage & To-Do List",
-        deskripsi: "Menyimpan data catatan pengguna di browser tanpa database.",
-        tanggal: "14 Nov 2026",
-        status: "belum",
-        link: "#"
+        judul: "Looping",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 6 (looping).pdf"
       },
       {
         pertemuan: 7,
-        judul: "Fetch API & Data JSON",
-        deskripsi: "Menampilkan data dari API publik ke dalam antarmuka web.",
-        tanggal: "21 Nov 2026",
-        status: "belum",
-        link: "#"
+        judul: "List dan tuple",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 7 (list dan tuple) .pdf"
       },
       {
         pertemuan: 8,
-        judul: "Evaluasi Tengah Semester (UTS)",
-        deskripsi: "Pembuatan landing page interaktif menggabungkan HTML, CSS, dan JS.",
-        tanggal: "28 Nov 2026",
+        judul: "Pertemuan 8",
+        tanggal: "-",
         status: "belum",
         link: "#"
       },
       {
         pertemuan: 9,
-        judul: "Animasi CSS & Micro-interactions",
-        deskripsi: "Menambahkan transisi halus dan efek hover pada komponen UI.",
-        tanggal: "5 Des 2026",
+        judul: "Pertemuan 9",
+        tanggal: "-",
         status: "belum",
         link: "#"
       },
       {
         pertemuan: 10,
-        judul: "Deploy Proyek Akhir ke GitHub Pages",
-        deskripsi: "Finalisasi seluruh tugas dan publikasi web secara online.",
-        tanggal: "12 Des 2026",
-        status: "belum",
-        link: "#"
+        judul: "Array",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 10 (array).pdf"
+      },
+      {
+        pertemuan: 10,
+        judul: "Matrix",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 10 (matrix).pdf"
+      },
+      {
+        pertemuan: 11,
+        judul: "Machine Learning",
+        tanggal: "Kemarin",
+        status: "selesai",
+        link: "pertemuan 11 ( Machine Learning).pdf"
       }
     ];
 
@@ -419,7 +403,7 @@
     function updateProgress() {
       const selesai = daftarTugas.filter(t => t.status === "selesai").length;
       const total = daftarTugas.length;
-      const persen = (selesai / total) * 100;
+      const persen = total ? (selesai / total) * 100 : 0;
       document.getElementById("progress-text").textContent = `${selesai} / ${total} Selesai`;
       document.getElementById("progress-fill").style.width = `${persen}%`;
     }
@@ -432,7 +416,6 @@
         const matchFilter = currentFilter === "all" || tugas.status === currentFilter;
         const matchSearch =
           tugas.judul.toLowerCase().includes(keyword) ||
-          tugas.deskripsi.toLowerCase().includes(keyword) ||
           `pertemuan ${tugas.pertemuan}`.includes(keyword);
         return matchFilter && matchSearch;
       });
@@ -450,32 +433,12 @@
               </span>
             </div>
             <h2>${tugas.judul}</h2>
-            <p>${tugas.deskripsi}</p>
           </div>
           <div class="card-footer">
             <span class="date">${tugas.tanggal}</span>
-            <a href="${tugas.link}" class="btn-open ${!isDone ? 'btn-disabled' : ''}">
+            <a href="${encodeURI(tugas.link)}" target="_blank" rel="noopener noreferrer" class="btn-open ${!isDone ? 'btn-disabled' : ''}">
               ${isDone ? 'Buka Tugas' : 'Segera'}
             </a>
           </div>
         `;
-        grid.appendChild(card);
-      });
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderTasks();
-      });
-    });
-
-    searchInput.addEventListener("input", renderTasks);
-
-    updateProgress();
-    renderTasks();
-  </script>
-</body>
-</html>
+        grid.append
