@@ -102,8 +102,9 @@
     .progress-bar-fill {
       background: #38bdf8;
       height: 100%;
-      width: 100%;
+      width: 0%;
       border-radius: 99px;
+      transition: width 0.5s ease;
     }
 
     .controls-wrapper {
@@ -126,6 +127,7 @@
       border-radius: 10px;
       font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.2s;
     }
 
     .search-input:focus {
@@ -200,25 +202,38 @@
 
     .card-footer {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
-    .date {
-      font-size: 0.8rem;
+    .format-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn-open {
-      text-decoration: none;
+      border: none;
       background: var(--primary);
       color: white;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
+      cursor: pointer;
       transition: background 0.2s;
     }
 
@@ -226,127 +241,181 @@
       background: var(--primary-hover);
     }
 
-    .empty-state {
-      grid-column: 1 / -1;
+    .btn-dl-small {
+      text-decoration: none;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-dl-small:hover {
+      background: #e2e8f0;
+    }
+
+    /* Modal Popup */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
       background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      text-align: center;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .modal-body h3 {
+      margin: 18px 0 8px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+      color: #334155;
+      text-align: justify;
+    }
+
+    .modal-body ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: #334155;
+    }
+
+    .modal-body li {
+      margin-bottom: 8px;
+    }
+
+    .note-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #eef2ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #312e81;
+    }
+
+    /* Footer Download di Bawah Popup */
+    .modal-footer {
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
-    @media (max-width: 600px) {
-      .hero-title h1 { font-size: 1.6rem; }
-      .progress-box { width: 100%; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container hero-content">
-      <div class="hero-title">
-        <span class="badge-course">Mata Kuliah: Algoritma dan Pemrograman</span>
-        <h1>Kumpulan Tugas Pertemuan</h1>
-        <p>Nama: <strong>Muhammad Farrel Alfarisi</strong> • NIM: <strong>2613387</strong> • Kelas: <strong>Fisika B</strong></p>
-      </div>
-
-      <div class="progress-box">
-        <div class="progress-header">
-          <span>Progres Tugas</span>
-          <span>4 / 4 Selesai</span>
-        </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill"></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="controls-wrapper">
-    <div class="container controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="Cari judul atau nomor pertemuan..." />
-    </div>
-  </div>
-
-  <main>
-    <div class="container">
-      <div class="grid" id="taskGrid"></div>
-    </div>
-  </main>
-
-  <script>
-    const daftarTugas = [
-      {
-        pertemuan: 3,
-        judul: "Flowchart (Hukum Newton I & II)",
-        deskripsi: "Diagram alir penentuan Hukum I Newton dan Hukum II Newton.",
-        tanggal: "PDF",
-        link: "p3.pdf"
-      },
-      {
-        pertemuan: 5,
-        judul: "Algoritma Runtunan (Sequence)",
-        deskripsi: "Refleksi materi runtunan, input/print Python, dan bukti pengerjaan.",
-        tanggal: "PDF",
-        link: "p5.pdf"
-      },
-      {
-        pertemuan: 6,
-        judul: "Algoritma Pengulangan (Looping)",
-        deskripsi: "Materi perulangan for, while, bilangan prima, dan bukti pengerjaan.",
-        tanggal: "PDF",
-        link: "p6.pdf"
-      },
-      {
-        pertemuan: 9,
-        judul: "Laporan Kunjungan Pameran Teknologi",
-        deskripsi: "Laporan kunjungan pameran inovasi teknologi di Gedung Hasan Sanusi UPI.",
-        tanggal: "PDF",
-        link: "p9.pdf"
-      }
-    ];
-
-    const grid = document.getElementById("taskGrid");
-    const searchInput = document.getElementById("searchInput");
-
-    function renderTasks() {
-      const keyword = searchInput.value.trim().toLowerCase();
-      const filtered = daftarTugas.filter(tugas =>
-        !keyword ||
-        tugas.judul.toLowerCase().includes(keyword) ||
-        tugas.deskripsi.toLowerCase().includes(keyword) ||
-        `pertemuan ${tugas.pertemuan}`.includes(keyword)
-      );
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">Tidak ada pertemuan yang cocok.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(tugas => `
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="meeting-num">Pertemuan ${tugas.pertemuan}</span>
-              <span class="status-badge">Selesai</span>
-            </div>
-            <h2>${tugas.judul}</h2>
-            <p>${tugas.deskripsi}</p>
-          </div>
-          <div class="card-footer">
-            <span class="date">Format: ${tugas.tanggal}</span>
-            <a href="${tugas.link}" target="_blank" rel="noopener noreferrer" class="btn-open">
-              Buka Tugas
-            </a>
-          </div>
-        </div>
-      `).join("");
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    searchInput.addEventListener("input", renderTasks);
-    renderTasks();
-  </script>
-</body>
-</html>
+    .btn-download {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: white;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-download:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
