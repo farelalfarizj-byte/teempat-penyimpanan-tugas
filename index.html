@@ -16,8 +16,6 @@
       --border: #e2e8f0;
       --success-bg: #dcfce7;
       --success-text: #166534;
-      --pending-bg: #fef3c7;
-      --pending-text: #92400e;
       --radius: 16px;
       --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
     }
@@ -142,30 +140,6 @@
       border-color: var(--primary);
     }
 
-    .filter-buttons {
-      display: flex;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
     main {
       padding: 32px 20px 0;
     }
@@ -216,22 +190,20 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 99px;
-    }
-
-    .status-selesai {
       background: var(--success-bg);
       color: var(--success-text);
     }
 
-    .status-belum {
-      background: var(--pending-bg);
-      color: var(--pending-text);
-    }
-
     .card h2 {
       font-size: 1.15rem;
-      margin-bottom: 20px;
+      margin-bottom: 8px;
       color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
     }
 
     .card-footer {
@@ -248,13 +220,14 @@
     }
 
     .btn-open {
-      text-decoration: none;
+      border: none;
       background: var(--primary);
       color: white;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
+      cursor: pointer;
       transition: background 0.2s;
     }
 
@@ -262,10 +235,178 @@
       background: var(--primary-hover);
     }
 
-    .btn-disabled {
-      background: #e2e8f0;
-      color: #94a3b8;
-      pointer-events: none;
+    /* Modal Popup */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .modal-body h3 {
+      margin: 18px 0 8px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+      color: #334155;
+      text-align: justify;
+    }
+
+    .modal-body ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: #334155;
+    }
+
+    .modal-body li {
+      margin-bottom: 8px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+
+    /* Visual Flowchart Pertemuan 3 */
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 0;
+    }
+
+    .fc-node {
+      background: #eef2ff;
+      border: 2px solid var(--primary);
+      color: #1e1b4b;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .fc-oval {
+      border-radius: 99px;
+      background: #4f46e5;
+      color: white;
+    }
+
+    .fc-decision {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .fc-arrow {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text-muted);
+    }
+
+    .fc-branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .fc-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .fc-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .fc-label.no {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .empty-state {
@@ -281,6 +422,7 @@
     @media (max-width: 600px) {
       .hero-title h1 { font-size: 1.6rem; }
       .progress-box { width: 100%; }
+      .fc-branch { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -289,7 +431,7 @@
   <header>
     <div class="container hero-content">
       <div class="hero-title">
-        <span class="badge-course">Mata Kuliah: Algoritma dan pemrograman</span>
+        <span class="badge-course">Mata Kuliah: Algoritma dan Pemrograman</span>
         <h1>Kumpulan Tugas Pertemuan</h1>
         <p>Nama: <strong>Muhammad Farrel Alfarisi</strong> • NIM: <strong>2613387</strong> • Kelas: <strong>Fisika B</strong></p>
       </div>
@@ -297,7 +439,7 @@
       <div class="progress-box">
         <div class="progress-header">
           <span>Progres Tugas</span>
-          <span id="progress-text">0 / 0 Selesai</span>
+          <span id="progress-text">4 / 4 Selesai</span>
         </div>
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="progress-fill"></div>
@@ -308,12 +450,7 @@
 
   <div class="controls-wrapper">
     <div class="container controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="Cari judul atau topik pertemuan..." />
-      <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all" type="button">Semua</button>
-        <button class="filter-btn" data-filter="selesai" type="button">Selesai</button>
-        <button class="filter-btn" data-filter="belum" type="button">Belum</button>
-      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari judul atau nomor pertemuan..." />
     </div>
   </div>
 
@@ -323,103 +460,188 @@
     </div>
   </main>
 
+  <!-- Modal Penampil Isi Tugas -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Judul Tugas</h2>
+        <button class="btn-close" id="closeModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
     const daftarTugas = [
-      { pertemuan: 3, judul: "Flowchart", tanggal: "Kemarin", status: "belum", link: "#" },
-      { pertemuan: 4, judul: "Tipe data", tanggal: "Kemarin", status: "selesai", link: "pertemuan 4 (tipe data).pdf" },
-      { pertemuan: 5, judul: "Sequence", tanggal: "Kemarin", status: "selesai", link: "pertemuan 5 (sequence) .pdf" },
-      { pertemuan: 6, judul: "Looping", tanggal: "Kemarin", status: "selesai", link: "pertemuan 6 (looping).pdf" },
-      { pertemuan: 7, judul: "List dan tuple", tanggal: "Kemarin", status: "selesai", link: "pertemuan 7 (list dan tuple) .pdf" },
-      { pertemuan: 8, judul: "Pertemuan 8", tanggal: "-", status: "belum", link: "#" },
-      { pertemuan: 9, judul: "Pertemuan 9", tanggal: "-", status: "belum", link: "#" },
-      { pertemuan: 10, judul: "Array", tanggal: "Kemarin", status: "selesai", link: "pertemuan 10 (array).pdf" },
-      { pertemuan: 10, judul: "Matrix", tanggal: "Kemarin", status: "selesai", link: "pertemuan 10 (matrix).pdf" },
-      { pertemuan: 11, judul: "Machine Learning", tanggal: "Kemarin", status: "selesai", link: "pertemuan 11 ( Machine Learning).pdf" }
+      {
+        pertemuan: 3,
+        judul: "Flowchart (Hukum Newton I & II)",
+        deskripsi: "Diagram alir penentuan Hukum I Newton (benda diam) atau Hukum II Newton (benda bergerak).",
+        tanggal: "Pertemuan 3",
+        konten: `
+          <h3>Flowchart: Hukum Newton I atau Hukum Newton II</h3>
+          <p>Berikut adalah alur logika untuk menentukan apakah suatu benda memenuhi Hukum I Newton atau Hukum II Newton berdasarkan resultan gaya:</p>
+          <div class="flowchart">
+            <div class="fc-node fc-oval">MULAI</div>
+            <div class="fc-arrow">↓</div>
+            <div class="fc-node">INPUT: F1, F2</div>
+            <div class="fc-arrow">↓</div>
+            <div class="fc-node">HITUNG: &Sigma;F = F1 - F2</div>
+            <div class="fc-arrow">↓</div>
+            <div class="fc-node fc-decision">Apakah &Sigma;F = 0 ?</div>
+            <div class="fc-branch">
+              <div class="fc-col">
+                <span class="fc-label">YA</span>
+                <div class="fc-arrow">↓</div>
+                <div class="fc-node">HUKUM I NEWTON<br><small>(Benda Diam)</small></div>
+              </div>
+              <div class="fc-col">
+                <span class="fc-label no">TIDAK</span>
+                <div class="fc-arrow">↓</div>
+                <div class="fc-node">Hitung: a = &Sigma;F / m</div>
+                <div class="fc-arrow">↓</div>
+                <div class="fc-node">HUKUM II NEWTON<br><small>(Benda Bergerak)</small></div>
+              </div>
+            </div>
+            <div class="fc-arrow">↓</div>
+            <div class="fc-node fc-oval">SELESAI</div>
+          </div>
+        `
+      },
+      {
+        pertemuan: 5,
+        judul: "Algoritma Runtunan (Sequence)",
+        deskripsi: "Refleksi materi algoritma runtunan, fungsi input/print Python 2 vs 3, konversi tipe data, dan pembacaan file.",
+        tanggal: "Pertemuan 5",
+        konten: `
+          <h3>1. Pengertian Algoritma Runtunan</h3>
+          <p>Algoritma runtunan adalah sekumpulan perintah atau pernyataan yang dikerjakan komputer berdasarkan urutan perintahnya. Setiap instruksi hanya dijalankan satu kali tanpa kondisi melompat ke baris lain atau mengulang instruksi sebelumnya. Jika urutan tidak tepat, output yang dihasilkan bisa kacau atau tidak sesuai.</p>
+          <p>Python menyediakan fungsi bawaan (<em>built-in function</em>) untuk interaksi pengguna, yaitu <code>input()</code> untuk menerima nilai dari pengguna dan <code>print()</code> untuk menampilkan hasil.</p>
+
+          <h3>2. Perbedaan Python 2 dan Python 3 pada Input</h3>
+          <p>Pada Python 2, <code>raw_input()</code> membaca input murni sebagai teks (<em>string</em>) seperti <code>"5*5"</code>, sedangkan <code>input()</code> langsung mengevaluasi operasi matematika di dalamnya menjadi angka <code>25</code>.</p>
+          <p>Pada Python 3, <code>raw_input()</code> telah dihapus dan digantikan oleh <code>input()</code> yang selalu menghasilkan teks biasa. Agar Python 3 bisa langsung menghitung operasi matematika dari input, perintahnya perlu digabungkan menjadi <code>eval(input())</code>.</p>
+
+          <h3>3. Konversi Tipe Data untuk Operasi Matematika</h3>
+          <p>Data dari <code>input()</code> bertipe teks (<em>string</em>) sehingga tidak dapat langsung dijumlahkan dengan angka karena akan memicu kesalahan tipe data. Solusinya adalah melakukan konversi data secara eksplisit, misalnya menggunakan fungsi <code>int()</code> untuk mengubah teks menjadi bilangan bulat.</p>
+
+          <h3>4. Operasi Pembacaan Berkas (File)</h3>
+          <p>Perintah <code>open("makan.txt", "r")</code> digunakan untuk membuka berkas teks dalam mode baca, lalu metode <code>read()</code> mengambil seluruh konten teks di dalamnya. Pada Python 2 penulisannya adalah <code>print file.read()</code>, sedangkan pada Python 3 wajib menggunakan tanda kurung: <code>print(file.read())</code>.</p>
+        `
+      },
+      {
+        pertemuan: 6,
+        judul: "Algoritma Pengulangan (Looping)",
+        deskripsi: "Pembahasan perulangan for, nested loop, range, while loop, serta pencarian bilangan prima di Python.",
+        tanggal: "Pertemuan 6",
+        konten: `
+          <h3>1. Pengertian Pengulangan (Looping)</h3>
+          <p>Pengulangan adalah instruksi yang diberikan kepada komputer agar melakukan suatu proses—seperti memproses atau menampilkan data—secara berulang.</p>
+
+          <h3>2. Perulangan <code>for</code> dengan List &amp; <code>range()</code></h3>
+          <ul>
+            <li><strong>List Nama Nabi:</strong> Menggunakan <code>for nama in Nabi:</code> untuk membaca dan mencetak daftar <code>['Adam', 'Idris', 'Nuh', 'Hud', 'Saleh']</code> secara berurutan ke bawah.</li>
+            <li><strong>Perulangan Terbatas:</strong> Menggunakan <code>for i in range(1, 6):</code> (menghitung 1 sampai 5) untuk mencetak teks <em>'Nanang Ganteng'</em> sebanyak 5 baris ke bawah, serta <code>range(10)</code> untuk mencetak <em>"Saya ingin makan bakso!"</em> sebanyak 10 baris.</li>
+            <li><strong>Nested Loop (Perulangan Bersarang):</strong> Kombinasi <code>for i in range(5):</code> (5 baris ke bawah) dan <code>for j in range(3):</code> (3 kali ke samping) mencetak teks membentuk 5 baris × 3 kolom.</li>
+            <li><strong>List Angka &amp; Buah:</strong> Mencetak angka 1–5 ke bawah dan menggabungkan daftar buah (<em>nanas, apel, jeruk</em>) dengan kalimat <em>"Saya suka makan ..."</em>.</li>
+            <li><strong>Deret Ganjil ke Desimal:</strong> <code>for i in range(1, 15, 2)</code> menghasilkan angka ganjil (1, 3, 5, 7, 9, 11, 13), lalu dikalikan <code>0.01</code> dan dicetak mendatar menggunakan parameter <code>end=" "</code>.</li>
+          </ul>
+
+          <h3>3. Perulangan <code>while</code></h3>
+          <ul>
+            <li><strong>Kondisi Berhenti:</strong> Dengan kondisi awal <code>kenyang = False</code> dan <code>while kenyang == False:</code>, program akan terus bertanya sampai pengguna mengetik huruf <code>y</code>.</li>
+            <li><strong>Mencari Bilangan Prima (&lt; 100):</strong> Menggunakan <code>while(i &lt; 100)</code> dan <code>while(j &lt;= (i/j))</code> untuk menguji apakah angka <code>i</code> habis dibagi <code>j</code>. Jika habis dibagi (<code>if not(i%j): break</code>), angka tersebut bukan prima. Jika tidak ada pembagi hingga akhir pengujian, program mencetak bahwa angka tersebut adalah bilangan prima.</li>
+          </ul>
+        `
+      },
+      {
+        pertemuan: 9,
+        judul: "Laporan Kunjungan Pameran Teknologi",
+        deskripsi: "Laporan kunjungan pameran inovasi teknologi di Gedung Hasan Sanusi, Universitas Pendidikan Indonesia.",
+        tanggal: "22 Oktober",
+        konten: `
+          <h3>1. Pendahuluan</h3>
+          <p>Pada hari Kamis tanggal 22 Oktober, saya mengunjungi pameran teknologi Universitas Pendidikan Indonesia yang bertempat di Gedung Hasan Sanusi UPI. Tujuan kunjungan ini adalah untuk memperluas pengetahuan mengenai berbagai inovasi di bidang teknologi dan aplikasinya.</p>
+
+          <h3>2. Gambaran Umum Pameran</h3>
+          <p>Pameran di Gedung Hasan Sanusi menampilkan berbagai <em>booth</em> inovasi, mulai dari alat pemantau kondisi laut secara <em>real-time</em>, mesin <em>3D printer</em>, hingga perangkat pembelajaran sistem kontrol.</p>
+
+          <h3>3. Teknologi Terbaru yang Terdapat di Pameran</h3>
+          <ul>
+            <li><strong>Sagara Buoy:</strong> Sistem pelampung laut pintar berbasis <em>Internet of Things</em> (IoT) yang memantau kondisi laut secara <em>real-time</em> dan memprediksi tinggi gelombang menggunakan metode <em>Long Short-Term Memory</em> (LSTM) untuk keselamatan pelayaran dan masyarakat pesisir. Keunggulannya meliputi pemantauan 24 jam otomatis, ramah lingkungan, hemat daya, dan perawatan mudah.</li>
+            <li><strong>Thin-Films Fabricated Using Dipcoater:</strong> Instrumen presisi untuk membuat lapisan tipis (<em>thin film</em>) berskala nanometer hingga mikrometer pada substrat. Sangat tepat diaplikasikan untuk pembuatan DSSC (<em>Dye-Sensitized Solar Cell</em>), yakni sel surya generasi ketiga yang meniru mekanisme fotosintesis.</li>
+            <li><strong>Implementasi Model IMTA:</strong> <em>Integrated Multi-Trophic Aquaculture</em> berbasis potensi lokal di kawasan penyangga Taman Nasional Ujung Kulon untuk mendukung prinsip ekonomi biru (<em>blue economy</em>), mengurangi limbah organik budidaya monokultur, dan memberdayakan masyarakat pesisir.</li>
+            <li><strong>ILT KIT (Industrial Logic-Trainer):</strong> Media pembelajaran interaktif untuk simulasi sistem kontrol dan gerbang logika digital (seperti AND, OR, NOT, dan SWITCH) guna menghubungkan teori logika matematika dengan praktik keteknikan.</li>
+          </ul>
+
+          <h3>4. Kesimpulan dan Manfaat</h3>
+          <p>Pameran ini memberikan wawasan akademis yang berharga tentang pesatnya perkembangan teknologi modern. Manfaat utamanya adalah dapat melihat langsung penerapan teori perkuliahan pada alat industri nyata sekaligus mendapatkan inspirasi ide untuk tugas akhir.</p>
+        `
+      }
     ];
 
     const grid = document.getElementById("taskGrid");
     const searchInput = document.getElementById("searchInput");
-    const filterBtns = document.querySelectorAll(".filter-btn");
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
-    let currentFilter = "all";
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, ch => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[ch]));
-    }
+    const modal = document.getElementById("taskModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
 
     function updateProgress() {
-      const selesai = daftarTugas.filter(t => t.status === "selesai").length;
       const total = daftarTugas.length;
-      const persen = total ? (selesai / total) * 100 : 0;
-      if (progressText) progressText.textContent = `${selesai} / ${total} Selesai`;
-      if (progressFill) progressFill.style.width = `${persen}%`;
+      progressText.textContent = `${total} / ${total} Selesai`;
+      progressFill.style.width = "100%";
+    }
+
+    function openTask(pertemuanNum) {
+      const tugas = daftarTugas.find(t => t.pertemuan === pertemuanNum);
+      if (!tugas) return;
+      modalTitle.textContent = `Pertemuan ${tugas.pertemuan} — ${tugas.judul}`;
+      modalBody.innerHTML = tugas.konten;
+      modal.classList.add("active");
     }
 
     function renderTasks() {
-      if (!grid) return;
-      try {
-        const keyword = (searchInput ? searchInput.value : "").trim().toLowerCase();
-        const filtered = daftarTugas.filter(tugas => {
-          const matchFilter = currentFilter === "all" || tugas.status === currentFilter;
-          const matchSearch =
-            !keyword ||
-            String(tugas.judul).toLowerCase().includes(keyword) ||
-            `pertemuan ${tugas.pertemuan}`.includes(keyword);
-          return matchFilter && matchSearch;
-        });
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = daftarTugas.filter(tugas =>
+        !keyword ||
+        tugas.judul.toLowerCase().includes(keyword) ||
+        tugas.deskripsi.toLowerCase().includes(keyword) ||
+        `pertemuan ${tugas.pertemuan}`.includes(keyword)
+      );
 
-        if (!filtered.length) {
-          grid.innerHTML = `<div class="empty-state">Tidak ada pertemuan yang cocok.</div>`;
-          return;
-        }
-
-        grid.innerHTML = filtered.map(tugas => {
-          const isDone = tugas.status === "selesai" && tugas.link && tugas.link !== "#";
-          const safeHref = isDone ? encodeURI(tugas.link) : "#";
-          return `
-            <div class="card">
-              <div>
-                <div class="card-top">
-                  <span class="meeting-num">Pertemuan ${escapeHtml(tugas.pertemuan)}</span>
-                  <span class="status-badge ${isDone ? "status-selesai" : "status-belum"}">
-                    ${isDone ? "Selesai" : "Belum"}
-                  </span>
-                </div>
-                <h2>${escapeHtml(tugas.judul)}</h2>
-              </div>
-              <div class="card-footer">
-                <span class="date">${escapeHtml(tugas.tanggal)}</span>
-                <a href="${safeHref}" ${isDone ? 'target="_blank" rel="noopener noreferrer"' : ""} class="btn-open ${!isDone ? "btn-disabled" : ""}">
-                  ${isDone ? "Buka Tugas" : "Segera"}
-                </a>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } catch (err) {
-        grid.innerHTML = `<div class="empty-state">Gagal memuat daftar tugas: ${escapeHtml(err.message)}</div>`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">Tidak ada pertemuan yang cocok.</div>`;
+        return;
       }
+
+      grid.innerHTML = filtered.map(tugas => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="meeting-num">Pertemuan ${tugas.pertemuan}</span>
+              <span class="status-badge">Selesai</span>
+            </div>
+            <h2>${tugas.judul}</h2>
+            <p>${tugas.deskripsi}</p>
+          </div>
+          <div class="card-footer">
+            <span class="date">${tugas.tanggal}</span>
+            <button type="button" class="btn-open" onclick="openTask(${tugas.pertemuan})">
+              Buka Tugas
+            </button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter || "all";
-        renderTasks();
-      });
+    closeModal.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
     });
-
-    if (searchInput) {
-      searchInput.addEventListener("input", renderTasks);
-    }
+    searchInput.addEventListener("input", renderTasks);
 
     updateProgress();
     renderTasks();
